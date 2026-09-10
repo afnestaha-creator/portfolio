@@ -1,3 +1,4 @@
 - [Artifact registration recovery](artifact-registration.md) — preserve source and recreate registration when an artifact directory outlives its preview entry.
+- [Portfolio browser tests](portfolio-browser-tests.md) — use the environment Chromium binary because Playwright browsers are not preinstalled.
 - [Project filter reveal behavior](project-filter-reveal.md) — rerun scroll reveals when filtering replaces rendered cards.
 - [Contact email delivery](contact-email-delivery.md) — send validated form submissions server-side through the managed email connection.
