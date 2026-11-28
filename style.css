@@ -1253,3 +1253,71 @@ textarea:focus-visible {
     scroll-behavior: auto !important;
   }
 }
+/* ===== Fix Social Icons ===== */
+.social-row {
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.social-row a {
+    display: inline-flex !important;
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    align-items: center;
+    justify-content: center;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.social-row a i {
+    display: inline-block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    font-size: 1.2rem;
+}
+
+/* ===== Fix WhatsApp Floating Button ===== */
+.whatsapp-float {
+    display: flex !important;
+    position: fixed !important;
+    right: 24px;
+    bottom: 24px;
+    z-index: 99999 !important;
+
+    width: 58px;
+    height: 58px;
+
+    align-items: center;
+    justify-content: center;
+
+    background: #25D366 !important;
+    color: white !important;
+
+    border-radius: 50%;
+    font-size: 30px;
+
+    visibility: visible !important;
+    opacity: 1 !important;
+    box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4);
+}
+
+.whatsapp-float i {
+    display: block !important;
+    font-size: 30px;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1);
+}
+
+@media (max-width: 480px) {
+    .whatsapp-float {
+        right: 16px;
+        bottom: 16px;
+    }
+}
