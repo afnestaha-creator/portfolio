@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { ArrowDownRight, ArrowUpRight, Check, Code2, ExternalLink, Github, Layers3, Linkedin, Mail, MapPin, Menu, Phone, Send, Sparkles, X } from 'lucide-react';
+import { FaFacebookF, FaInstagram, FaWhatsapp } from 'react-icons/fa';
 import { Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ErrorBoundary } from '@/components/error-boundary';
@@ -13,60 +14,60 @@ type Project = {
   id: string;
   title: string;
   type: string;
-  year: string;
   description: string;
-  stack: string[];
-  visual: string;
-  category: string;
-  media: string;
+  image: string;
+  url: string;
+  categories: string[];
 };
 
 const mediaUrl = (filename: string) => `${import.meta.env.BASE_URL}media/${filename}`;
+const whatsappUrl = 'https://wa.me/213780792320';
 
 const projects: Project[] = [
   {
     id: '01',
-    title: 'SaaS, but sharper.',
-    type: 'Product systems',
-    year: '2025',
-    description: 'A focused interface system for a growing digital product: less noise, quicker decisions, a frontend built to stay out of the way.',
-    stack: ['React', 'TypeScript', 'Node.js'],
-    visual: 'visual-one',
-    category: 'Frontend',
-    media: 'project-01.webm',
+    title: 'Qashta w Qashtota',
+    type: 'Sweets & bakery',
+    description: 'A Jijel sweets showcase featuring cakes, traditional treats, and a direct way to get in touch.',
+    image: 'qashta-w-qashtota.webp',
+    url: 'https://qashta-w-qashtota.vercel.app/',
+    categories: ['Frontend', 'Full stack', 'Freelance'],
   },
   {
     id: '02',
-    title: 'Commerce in motion.',
-    type: 'Full-stack build',
-    year: '2025',
-    description: 'A conversion-minded commerce experience with a flexible backend and the kind of small details that make browsing feel natural.',
-    stack: ['MERN', 'REST API', 'UX'],
-    visual: 'visual-two',
-    category: 'Full stack',
-    media: 'project-02.webm',
+    title: 'Gateaux Cookies Jijel',
+    type: 'Sweets & bakery',
+    description: 'A polished bakery website for custom cakes, cookies, and locally made sweets.',
+    image: 'gateaux-cookies.webp',
+    url: 'https://gateaux-cookies-jijel.vercel.app/',
+    categories: ['Frontend', 'Full stack', 'Freelance'],
   },
   {
     id: '03',
-    title: 'The freelance toolkit.',
-    type: 'Independent work',
-    year: 'Ongoing',
-    description: 'Tailored digital experiences for people with a point of view. Strategy, interface, code — delivered as one considered piece.',
-    stack: ['Discovery', 'UI direction', 'Deployment'],
-    visual: 'visual-three',
-    category: 'Freelance',
-    media: 'project-03.webm',
+    title: 'FA Fitness',
+    type: 'Fitness & wellness',
+    description: 'A bilingual gym website presenting equipment, coaching, and training programs in Jijel.',
+    image: 'fa-fitness.webp',
+    url: 'https://fafitness-seven.vercel.app/',
+    categories: ['Frontend', 'Freelance'],
   },
   {
     id: '04',
-    title: 'Interfaces with a pulse.',
-    type: 'Product direction',
-    year: '2026',
-    description: 'A collection of interaction studies exploring how motion, hierarchy, and a clear point of view can make digital products feel more human.',
-    stack: ['Motion', 'Interaction', 'Visual design'],
-    visual: 'visual-four',
-    category: 'Frontend',
-    media: 'project-04.webm',
+    title: 'Sukna Store',
+    type: 'Home & lifestyle store',
+    description: 'A home and lifestyle storefront featuring practical products for a more comfortable everyday life.',
+    image: 'sukna-store.webp',
+    url: 'https://hotpink-monkey-936011.hostingersite.com/',
+    categories: ['Frontend', 'Full stack', 'Freelance'],
+  },
+  {
+    id: '05',
+    title: 'Taha Travel Agency',
+    type: 'Travel & experiences',
+    description: 'A travel agency landing page for discovering destinations and planning the next trip.',
+    image: 'taha-travel.webp',
+    url: 'https://travel-agency-afnes.vercel.app/',
+    categories: ['Frontend', 'Freelance'],
   },
 ];
 
@@ -112,7 +113,7 @@ function Header() {
     <header className={`nav-wrap ${scrolled ? 'scrolled' : ''}`} data-testid="site-header">
       <div className="container-wide nav-inner">
         <a href="#home" className="brand" onClick={closeMenu} data-testid="link-brand">
-          <span className="brand-mark">AT</span>
+          <img className="brand-avatar" src={mediaUrl('afnes-taha-portrait.jpg')} alt="Afnes Taha" />
           <span>afnes / taha</span>
         </a>
         <nav className={`nav-links ${menuOpen ? 'open' : ''}`} aria-label="Primary navigation">
@@ -174,14 +175,14 @@ function Ticker() {
 function Projects() {
   const [filter, setFilter] = useState('All');
   const filters = ['All', 'Frontend', 'Full stack', 'Freelance'];
-  const filteredProjects = useMemo(() => filter === 'All' ? projects : projects.filter((project) => project.category === filter), [filter]);
+  const filteredProjects = useMemo(() => filter === 'All' ? projects : projects.filter((project) => project.categories.includes(filter)), [filter]);
   useScrollReveal([filter], '.project-card.reveal');
   return (
     <section id="projects" className="section" data-testid="section-projects">
       <div className="container-wide">
         <div className="section-heading reveal">
           <div><span className="eyebrow">02 / Selected work</span><h2 className="display">Things I’ve<br /><span className="gradient-text">made useful.</span></h2></div>
-          <p>Selected directions from product builds, independent experiments, and work that found its shape in the browser.</p>
+          <p>Selected websites built for sweets, fitness, home living, and travel. Open a preview to visit the live project.</p>
         </div>
         <div className="filter-row reveal delay-1" role="tablist" aria-label="Filter projects">
           {filters.map((item) => (
@@ -193,20 +194,18 @@ function Projects() {
         <div className="project-grid" aria-live="polite">
           {filteredProjects.length > 0 ? filteredProjects.map((project, index) => (
             <article className={`project-card reveal delay-${(index % 3) + 1}`} key={project.id} data-testid={`card-project-${project.id}`}>
-              <div className={`project-visual ${project.visual}`}>
-                <video className="project-media" autoPlay muted loop playsInline preload="metadata" poster={mediaUrl('afnes-taha-portrait.jpg')} aria-label={`${project.title} project preview`} data-testid={`video-project-${project.id}`}>
-                  <source src={mediaUrl(project.media)} type="video/webm" />
-                </video>
-                <div className="media-shade" />
-              </div>
+              <a className="project-preview-link" href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title} website in a new tab`} data-testid={`link-project-preview-${project.id}`}>
+                <img className="project-media" src={mediaUrl(`projects/${project.image}`)} alt={`${project.title} website screenshot`} loading="lazy" decoding="async" />
+                <span className="project-preview-badge">Open website <ExternalLink size={13} /></span>
+              </a>
               <div className="project-content">
-                <div className="project-top"><span className="project-type">{project.type}</span><span className="project-year">{project.year}</span></div>
+                <div className="project-top"><span className="project-type">{project.type}</span><span className="project-year">{project.id} / 05</span></div>
                 <div>
                   <h3 className="display">{project.title}</h3>
                   <p>{project.description}</p>
                   <div className="project-footer">
-                    <div className="project-stack">{project.stack.map((tech) => <span className="stack-chip" key={tech}>{tech}</span>)}</div>
-                    <a className="project-link" href="#contact" data-testid={`link-project-${project.id}`}>Discuss a build <ExternalLink size={13} /></a>
+                    <div className="project-stack">{project.categories.filter((category) => category !== 'Frontend').map((category) => <span className="stack-chip" key={category}>{category}</span>)}</div>
+                    <a className="project-link" href={project.url} target="_blank" rel="noopener noreferrer" data-testid={`link-project-${project.id}`}>Visit project <ExternalLink size={13} /></a>
                   </div>
                 </div>
               </div>
@@ -301,8 +300,9 @@ function Contact() {
             <h2 className="display contact-title">Have a good<br /><span className="gradient-text">problem?</span></h2>
             <p className="contact-copy">Tell me where you’re going, what’s getting in the way, or just send a hello. I’ll bring curiosity, structure, and a working browser.</p>
             <div className="contact-details">
-              <a className="contact-detail" href="mailto:afnesuniv@gmail.com" data-testid="link-email"><Mail size={14} /> afnesuniv@gmail.com</a>
-              <a className="contact-detail" href="tel:+213666630179" data-testid="link-phone"><Phone size={14} /> +213 666 63 01 79</a>
+              <a className="contact-detail" href="mailto:afnestaha@gmail.com" data-testid="link-email"><Mail size={14} /> afnestaha@gmail.com</a>
+              <a className="contact-detail" href="tel:+213780792320" data-testid="link-phone"><Phone size={14} /> 0780 79 23 20</a>
+              <a className="contact-detail whatsapp-detail" href={whatsappUrl} target="_blank" rel="noopener noreferrer" data-testid="link-whatsapp-contact"><FaWhatsapp size={16} /> Chat on WhatsApp</a>
               <span className="contact-detail" data-testid="text-location"><MapPin size={14} /> Jijel, Algeria</span>
             </div>
           </div>
@@ -311,7 +311,10 @@ function Contact() {
             <label className="field-label">Your email<input className="field-input" name="email" type="email" placeholder="you@company.com" required data-testid="input-email" /></label>
             <label className="field-label">The brief<textarea className="field-input" name="message" placeholder="A few words about the thing you want to make..." required data-testid="input-message" /></label>
             <input className="contact-trap" name="website" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-            <button className="button-primary form-submit" type="submit" disabled={isSending} data-testid="button-submit-contact">{isSending ? 'Sending…' : 'Send the note'} <Send size={14} /></button>
+            <div className="contact-form-actions">
+              <button className="button-primary form-submit" type="submit" disabled={isSending} data-testid="button-submit-contact">{isSending ? 'Sending…' : 'Send the note'} <Send size={14} /></button>
+              <a className="button-ghost whatsapp-button" href={whatsappUrl} target="_blank" rel="noopener noreferrer" data-testid="button-whatsapp">WhatsApp me <FaWhatsapp size={16} /></a>
+            </div>
             <div className="form-feedback" role="status" data-testid="status-contact-form">{feedback}</div>
           </form>
         </div>
@@ -328,6 +331,9 @@ function Footer() {
         <div className="footer-links">
           <a className="footer-link" href="https://github.com/afnestaha" target="_blank" rel="noreferrer" data-testid="link-github"><Github size={14} /> GitHub</a>
           <a className="footer-link" href="https://www.linkedin.com/in/afnestaha/" target="_blank" rel="noreferrer" data-testid="link-linkedin"><Linkedin size={14} /> LinkedIn</a>
+          <a className="footer-link" href="https://www.facebook.com/share/1ABTZHeNmF/" target="_blank" rel="noopener noreferrer" data-testid="link-facebook"><FaFacebookF size={14} /> Facebook</a>
+          <a className="footer-link" href="https://www.instagram.com/affstaha2?cnvx=MXd4bWw5bGwzZG1s" target="_blank" rel="noopener noreferrer" data-testid="link-instagram"><FaInstagram size={15} /> Instagram</a>
+          <a className="footer-link whatsapp-footer-link" href={whatsappUrl} target="_blank" rel="noopener noreferrer" data-testid="link-footer-whatsapp"><FaWhatsapp size={15} /> WhatsApp</a>
           <a className="footer-link" href="#home" data-testid="link-back-top">Back to top <ArrowUpRight size={13} /></a>
         </div>
       </div>

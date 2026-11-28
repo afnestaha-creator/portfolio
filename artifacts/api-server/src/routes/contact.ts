@@ -4,7 +4,7 @@ import { logger } from "../lib/logger";
 
 const router: IRouter = Router();
 
-const recipient = "afnesuniv@gmail.com";
+const recipient = "afnestaha@gmail.com";
 const sender = "Afnes Taha Portfolio <onboarding@resend.dev>";
 const maxNameLength = 120;
 const maxEmailLength = 254;
